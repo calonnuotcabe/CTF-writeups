@@ -56,9 +56,6 @@
 
       -  Khi đó, kích thước của chunk A giờ đây là 121, và metadata+0x10 của chunk C giờ đây đang có `PREV_SIZE` là của chunk đằng trước nó, là chunk A
 
-### Unsorted bin trong bản 2.30 đã không check cái gì?
-
-
 
 ### Primitive ta đạt được?
 

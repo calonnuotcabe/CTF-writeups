@@ -2,7 +2,7 @@
 from pwn import *
 
 elf = context.binary = ELF("one_byte")
-libc = ELF(elf.runpath + b"/libc.so.6") # elf.libc broke again
+libc = ELF(elf.runpath + b"/libc.so.6") 
 
 context.log_level = "debug"
 gs = '''
@@ -51,9 +51,6 @@ io = start()
 io.recvuntil(b"> ")
 io.timeout = 0.1
 
-# =============================================================================
-
-# =-=-=- EXAMPLE -=-=-=
 
 # Request a chunk.
 chunk_A = malloc()
