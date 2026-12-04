@@ -1,0 +1,10 @@
+services:
+  slop_allocator:
+    build: .
+    ports:
+      - "1337:1337"
+    privileged: true
+    init: true
+    restart: unless-stopped
+    environment:
+        - 'FLAG=TRX{REDACTED}'
